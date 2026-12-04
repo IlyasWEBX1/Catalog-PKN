@@ -1,4 +1,4 @@
-import { API_BASE_URL, mediaUrl } from "../config";
+import { API_BASE_URL, asList, mediaUrl } from "../config";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
@@ -13,14 +13,19 @@ function Katalog() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!API_BASE_URL) {
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     Promise.all([
       axios.get(`${API_BASE_URL}/Catalogue_api/produk/`),
       axios.get(`${API_BASE_URL}/Catalogue_api/kategori/`),
     ])
       .then(([produkResponse, kategoriResponse]) => {
-        setProducts(produkResponse.data);
-        setCategories(kategoriResponse.data);
+        setProducts(asList(produkResponse.data));
+        setCategories(asList(kategoriResponse.data));
       })
       .catch((error) => console.error("Error fetching data:", error))
       .finally(() => setLoading(false));

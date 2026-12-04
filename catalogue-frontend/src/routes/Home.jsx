@@ -1,4 +1,4 @@
-import { API_BASE_URL, mediaUrl } from "../config";
+import { API_BASE_URL, asList, mediaUrl } from "../config";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
@@ -25,6 +25,8 @@ function Home() {
   const images = HERO_IMAGES;
 
   useEffect(() => {
+    if (!API_BASE_URL) return;
+
     Promise.all([
       axios.get(
         `${API_BASE_URL}/Catalogue_api/produk/`,
@@ -34,8 +36,8 @@ function Home() {
       ),
     ])
       .then(([response, response2]) => {
-        setProducts(response.data);
-        setCategories(response2.data);
+        setProducts(asList(response.data));
+        setCategories(asList(response2.data));
       })
       .catch((err) => console.log("Error :", err));
 
@@ -188,6 +190,13 @@ function Home() {
               Featured Products
             </h2>
           </div>
+
+          {!products.length && (
+            <p className="text-center text-gray-500 mb-8">
+              Product listings will appear when the catalogue service is
+              connected.
+            </p>
+          )}
 
           <Swiper
             modules={[Navigation, Pagination, Autoplay]}
