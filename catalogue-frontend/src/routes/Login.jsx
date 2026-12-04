@@ -44,7 +44,7 @@ function LoginPage() {
   const handleGuestLogin = () => {
     setLoading(true);
     axios
-      .post("http://localhost:8000/Catalogue_api/token/", {
+      .post(`${API_BASE_URL}/Catalogue_api/token/`, {
         username: "guest",
         password: "guest123",
       })

@@ -5,6 +5,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Link } from "react-router-dom";
 import formatRupiah from "../utils/SalesFormatter";
+import { mediaUrl } from "../config";
 
 function ItemCarousel2({ items }) {
   if (!items || items.length === 0) {
@@ -50,7 +51,7 @@ function ItemCarousel2({ items }) {
               {/* Image Container */}
               <div className="relative h-64 overflow-hidden">
                 <img
-                  src={`http://127.0.0.1:8000${item.gambar_produk}`}
+                  src={mediaUrl(item.gambar || item.gambar_produk)}
                   alt={item.nama}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110"
                 />

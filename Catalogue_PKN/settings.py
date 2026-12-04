@@ -19,12 +19,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / ".env")
 
-SECRET_KEY = os.getenv(
-    "SECRET_KEY",
-    "django-insecure-local-development-only"
-)
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
-DEBUG = os.getenv("DEBUG", "True").lower() == "true"
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = "django-insecure-local-development-only"
+    else:
+        raise ValueError("SECRET_KEY wajib diatur untuk production.")
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -34,6 +36,8 @@ ALLOWED_HOSTS = [
     ).split(",")
     if host.strip()
 ]
+if not DEBUG and not ALLOWED_HOSTS:
+    raise ValueError("ALLOWED_HOSTS wajib diatur untuk production.")
 
 
 CSRF_TRUSTED_ORIGINS = [
@@ -50,14 +54,27 @@ CORS_ALLOWED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+if not DEBUG and not CORS_ALLOWED_ORIGINS:
+    raise ValueError("CORS_ALLOWED_ORIGINS wajib diatur untuk production.")
 
 CORS_ALLOW_ALL_ORIGINS = False
+
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", str(not DEBUG)).lower() == "true"
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 CLOUDINARY_STORAGE = {
     "CLOUD_NAME": os.getenv("CLOUDINARY_CLOUD_NAME"),
     "API_KEY": os.getenv("CLOUDINARY_API_KEY"),
     "API_SECRET": os.getenv("CLOUDINARY_API_SECRET"),
 }
+
+if not DEBUG and not all(CLOUDINARY_STORAGE.values()):
+    raise ValueError(
+        "CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, dan "
+        "CLOUDINARY_API_SECRET wajib diatur untuk production."
+    )
 
 # Application definition
 
@@ -113,12 +130,7 @@ WSGI_APPLICATION = 'Catalogue_PKN.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-# Use this cleaner pattern to ensure Railway's DATABASE_URL is prioritized
-# settings.py
-import os
-import dj_database_url
-
-# Ambil dari environment variable Railway 
+# DATABASE_URL supports PostgreSQL providers such as Render, Railway, and Neon.
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if DATABASE_URL:

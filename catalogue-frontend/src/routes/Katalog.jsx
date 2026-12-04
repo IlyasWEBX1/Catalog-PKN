@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../config";
+import { API_BASE_URL, mediaUrl } from "../config";
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
@@ -140,7 +140,7 @@ function Katalog() {
                   <Link to={`/ProductDetail/${product.id}`}>
                     <div className="relative h-64 overflow-hidden bg-gray-100">
                       <img
-                        src={`${product.gambar}`}
+                        src={mediaUrl(product.gambar)}
                         alt={product.nama}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                       />

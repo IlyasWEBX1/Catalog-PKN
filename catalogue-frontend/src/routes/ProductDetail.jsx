@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../config";
+import { API_BASE_URL, mediaUrl } from "../config";
 import React, { useEffect, useState, useCallback } from "react";
 import { useParams, Link, Navigate } from "react-router-dom";
 import axios from "axios";
@@ -219,7 +219,7 @@ function ProductDetail() {
 
             <div className="relative group w-full max-w-md">
               <img
-                src={product.gambar}
+                src={mediaUrl(product.gambar)}
                 alt={product.nama}
                 className="w-full h-auto object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
               />

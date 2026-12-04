@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../config";
+import { API_BASE_URL, mediaUrl } from "../config";
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -92,7 +92,7 @@ const ProductConfiguration = () => {
             {/* Card Produk */}
             <div className="bg-white border border-slate-200 rounded-[2.5rem] shadow-sm overflow-hidden">
               <img
-                src={product?.gambar}
+                src={mediaUrl(product?.gambar)}
                 alt={product?.nama}
                 className="w-full h-72 object-cover"
               />

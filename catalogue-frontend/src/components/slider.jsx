@@ -4,6 +4,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Link } from "react-router-dom";
+import { mediaUrl } from "../config";
 
 function ItemCarousel({ items }) {
   if (!items || items.length === 0) {
@@ -49,7 +50,7 @@ function ItemCarousel({ items }) {
               {/* Image Container */}
               <div className="relative h-64 overflow-hidden">
                 <img
-                  src={`${item.gambar}`}
+                  src={mediaUrl(item.gambar)}
                   alt={item.nama}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110"
                 />

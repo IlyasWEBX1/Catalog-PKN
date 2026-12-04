@@ -5,6 +5,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiInfo } from "react-icons/fi"; // Menggunakan react-icons agar konsisten
+import { mediaUrl } from "../config";
 
 function HybridCarousel({ items, basis }) {
   if (!items || items.length === 0) {
@@ -60,11 +61,7 @@ function HybridCarousel({ items, basis }) {
               <div className="relative h-72 overflow-hidden bg-slate-100 flex items-center justify-center">
                 {item.gambar ? (
                   <img
-                    src={
-                      item.gambar.startsWith("http")
-                        ? item.gambar
-                        : `https://django-backend-production-a01f.up.railway.app/${item.gambar}`
-                    }
+                    src={mediaUrl(item.gambar)}
                     alt={item.nama}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110"
                   />

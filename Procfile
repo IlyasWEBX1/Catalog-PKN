@@ -1,1 +1,1 @@
-web: python manage.py migrate && gunicorn Catalogue_PKN.wsgi
+web: python manage.py migrate --noinput && gunicorn Catalogue_PKN.wsgi:application
