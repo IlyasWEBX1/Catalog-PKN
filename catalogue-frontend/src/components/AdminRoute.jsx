@@ -1,5 +1,3 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
 import {jwtDecode} from 'jwt-decode';
 import { Navigate } from 'react-router-dom';
 

@@ -26,14 +26,14 @@ function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-orange-300 transition">
+                <span className="text-orange-100">
                   New Arrivals
-                </a>
+                </span>
               </li>
               <li>
-                <a href="#" className="hover:text-orange-300 transition">
+                <span className="text-orange-100">
                   Discounted
-                </a>
+                </span>
               </li>
             </ul>
           </div>
@@ -88,19 +88,19 @@ function Footer() {
                 </Link>
               </li>
               <li>
-                <a href="#" className="hover:text-orange-300 transition">
+                <span className="text-orange-100">
                   Shipping
-                </a>
+                </span>
               </li>
               <li>
-                <a href="#" className="hover:text-orange-300 transition">
+                <span className="text-orange-100">
                   Returns
-                </a>
+                </span>
               </li>
               <li>
-                <a href="#" className="hover:text-orange-300 transition">
+                <span className="text-orange-100">
                   Order Status
-                </a>
+                </span>
               </li>
             </ul>
           </div>
@@ -118,12 +118,12 @@ function Footer() {
             </div>
             {/* Social Icons */}
             <div className="flex space-x-4 pt-2">
-              <a href="#" className="text-xl hover:text-orange-300 transition">
+              <span className="text-xl text-orange-100" aria-hidden="true">
                 <i className="fab fa-facebook"></i>
-              </a>
-              <a href="#" className="text-xl hover:text-orange-300 transition">
+              </span>
+              <span className="text-xl text-orange-100" aria-hidden="true">
                 <i className="fab fa-twitter"></i>
-              </a>
+              </span>
               <a
                 href="https://www.instagram.com/ckaofficial.id/"
                 className="text-xl hover:text-orange-300 transition"

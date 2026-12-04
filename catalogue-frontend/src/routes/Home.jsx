@@ -15,17 +15,14 @@ import heroImage from "../assets/images/CKA_PAN.jpg";
 import heroImage2 from "../assets/images/HERO2.jpg";
 import heroImage3 from "../assets/images/HERO3.jpg";
 
+const HERO_IMAGES = [heroImage, heroImage2, heroImage3];
+
 function Home() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [current, setCurrent] = useState(0);
 
-  const images = [heroImage, heroImage2, heroImage3];
-
-  const prevSlide = () =>
-    setCurrent((c) => (c === 0 ? images.length - 1 : c - 1));
-  const nextSlide = () =>
-    setCurrent((c) => (c === images.length - 1 ? 0 : c + 1));
+  const images = HERO_IMAGES;
 
   useEffect(() => {
     Promise.all([
@@ -42,10 +39,14 @@ function Home() {
       })
       .catch((err) => console.log("Error :", err));
 
-    // Auto-advance hero carousel
-    const slideInterval = setInterval(nextSlide, 5000);
+  }, []);
+
+  useEffect(() => {
+    const slideInterval = setInterval(() => {
+      setCurrent((c) => (c === HERO_IMAGES.length - 1 ? 0 : c + 1));
+    }, 5000);
     return () => clearInterval(slideInterval);
-  }, [current]);
+  }, []);
 
   const categorizedProducts = [];
   const seenCategories = new Set();

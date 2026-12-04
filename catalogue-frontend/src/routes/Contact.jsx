@@ -1,45 +1,4 @@
-import { API_BASE_URL } from "../config";
-import React, { useState } from "react";
-import axios from "axios";
 function Contact() {
-  const [formData, setFormData] = useState({
-    isi_pesan: "",
-    waktu: "",
-  });
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    // Get token from localStorage or your auth state management
-    const token = localStorage.getItem("authToken");
-    if (!token) {
-      alert("You must be logged in to send a message.");
-      return;
-    }
-
-    try {
-      const response = await axios.post(
-        `${API_BASE_URL}/Catalogue_api/pesan/`,
-        formData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Token ${token}`, // or 'Bearer <jwt-token>'
-          },
-        },
-      );
-      console.log("Success:", response.data);
-      alert("Message submitted successfully!");
-      setFormData({ isi_pesan: "", waktu: "" }); // reset form after success
-    } catch (error) {
-      console.error("Error:", error);
-      alert("Failed to submit message.");
-    }
-  };
   return (
     <div id="Contact" className="Contact">
       <div className="min-h-screen flex flex-col gap-8">

@@ -27,21 +27,6 @@ function AdminPage() {
   const API_BASE =
     `${API_BASE_URL}/Catalogue_api`;
 
-  // INI YANG HILANG (Penyebab error editForm):
-  const [editForm, setEditForm] = useState({
-    nama: "",
-    harga: "",
-    stok: "",
-    deskripsi: "",
-    kategori: "",
-    gambar: "",
-  });
-
-  // Jika kamu berada di halaman Detail Produk, tambahkan ini:
-  // Jika kamu di halaman List Admin biasa, variabel 'product' biasanya
-  // tidak dipakai di handleUpdate (cukup refreshProducts)
-  const [product, setProduct] = useState(null);
-
   const [newCategoryName, setNewCategoryName] = useState("");
   const [newName, setNewName] = useState("");
   const [newPrice, setNewPrice] = useState("");
@@ -166,10 +151,6 @@ function AdminPage() {
       );
 
       // Update state tampilan agar langsung berubah tanpa refresh
-      if (typeof setProduct === "function") {
-        setProduct(response.data);
-      }
-
       // Jika fungsi ini ada di halaman list produk:
       if (typeof setProducts === "function") {
         setProducts((prev) =>
@@ -286,8 +267,6 @@ function AdminPage() {
         alert("Gagal mengurangi stok");
       });
   };
-
-  const pendingMessages = messages.filter((msg) => msg.status === "pending");
 
   const navigate = useNavigate();
 

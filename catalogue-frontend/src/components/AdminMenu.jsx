@@ -1,28 +1,4 @@
 import { Link } from 'react-router-dom';
-
-const TopBar = () => (
-  <div className="flex justify-between items-center">
-    <h1 className="text-2xl font-semibold">Analytics Dashboard</h1>
-    <button className="px-4 py-2 bg-gray-900 text-white rounded">
-      Export
-    </button>
-  </div>
-);
-const StatsCards = () => (
-  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-    <Stat title="Total Revenue" value="$21,830" />
-    <Stat title="Total Products" value="124" />
-    <Stat title="Total Orders" value="512" />
-    <Stat title="Active Users" value="48" />
-  </div>
-);
-
-const Stat = ({ title, value }) => (
-  <div className="bg-white rounded-lg p-4 shadow">
-    <p className="text-sm text-gray-500">{title}</p>
-    <p className="text-2xl font-bold">{value}</p>
-  </div>
-);
 const SidebarItem = ({ to, text }) => (
   <Link
     to={to}

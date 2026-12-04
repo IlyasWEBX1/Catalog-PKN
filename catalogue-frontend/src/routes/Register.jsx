@@ -4,10 +4,6 @@ import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 import {
   FiUserPlus,
-  FiSmartphone,
-  FiUser,
-  FiLock,
-  FiMail,
 } from "react-icons/fi";
 
 function RegisterPage() {

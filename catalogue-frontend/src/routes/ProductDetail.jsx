@@ -1,6 +1,6 @@
 import { API_BASE_URL, mediaUrl } from "../config";
 import React, { useEffect, useState, useCallback } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
 import { FiMoreVertical, FiSettings, FiEdit } from "react-icons/fi";
@@ -123,7 +123,7 @@ function ProductDetail() {
       }
     };
     fetchData();
-  }, [id, token]);
+  }, [getDecodedToken, id, token]);
 
   // --- 4. HANDLERS ---
   const handleOpenEdit = () => {

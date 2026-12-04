@@ -6,7 +6,6 @@ import ProductRevenueChart from "../components/RevenueChart";
 import ProductMultiLineChart from "../components/RevenueDetailed";
 import formatMultiLineData from "../utils/formatMultiLineData";
 import CategoryPieChart from "../components/CategoryPieChart";
-import Footer from "../components/Footer";
 import ProductQuantityChart from "../components/ProductQuantityChart";
 // --- Helpers & Sub-Components (Defined before Analytics to avoid errors) ---
 
@@ -84,33 +83,15 @@ const DateRangeControls = ({ dateRange, setDateRange }) => {
   );
 };
 
-const getPreviousRange = (start, end) => {
-  const startDate = new Date(start);
-  const endDate = new Date(end);
-  const diffDays =
-    Math.round((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
-  const prevEnd = new Date(startDate);
-  prevEnd.setDate(prevEnd.getDate() - 1);
-  const prevStart = new Date(prevEnd);
-  prevStart.setDate(prevStart.getDate() - diffDays + 1);
-  return {
-    start: prevStart.toISOString().split("T")[0],
-    end: prevEnd.toISOString().split("T")[0],
-  };
-};
-
 // --- Main Analytics Component ---
 
 const Analytics = () => {
-  const [topProducts, setTopProducts] = useState(null);
   const [categoryData, setCategoryData] = useState([]);
   const [summary, setSummary] = useState({});
   const [productData, setProductData] = useState([]);
   const [multiLineData, setMultiLineData] = useState([]);
-  const [grossingProducts, setGrossingProducts] = useState(null);
   const [activeChart, setActiveChart] = useState("revenue");
   const [dateRange, setDateRange] = useState({ start: "", end: "" });
-  const [selectedDate, setSelectedDate] = useState(null);
 
   useEffect(() => {
     const now = new Date();
@@ -129,10 +110,6 @@ const Analytics = () => {
 
     Promise.all([
       axios.get(
-        `${API_BASE_URL}/Catalogue_api/analytics/produk-terlaris/`,
-        params,
-      ),
-      axios.get(
         `${API_BASE_URL}/Catalogue_api/analytics/kategori/`,
         params,
       ),
@@ -144,18 +121,12 @@ const Analytics = () => {
         `${API_BASE_URL}/Catalogue_api/analytics/product-multiline/`,
         params,
       ),
-      axios.get(
-        `${API_BASE_URL}/Catalogue_api/analytics/pendapatan-terbanyak/`,
-        params,
-      ),
     ])
-      .then(([topRes, catRes, overRes, multiRes, grossRes]) => {
-        setTopProducts(topRes.data?.[0] || null);
+      .then(([catRes, overRes, multiRes]) => {
         setCategoryData(catRes.data || []);
         setSummary(overRes.data.summary || {});
         setProductData(overRes.data.produk || []);
         setMultiLineData(multiRes.data || []);
-        setGrossingProducts(grossRes.data?.[0] || null);
       })
       .catch((err) => console.error("Error fetching analytics:", err));
   }, [dateRange]);
@@ -205,8 +176,6 @@ const Analytics = () => {
       end: prevRange.end > newDate ? prevRange.end : newDate, // Pastikan end tidak mundur jika user klik tanggal sebelumnya
     }));
 
-    // Simpan juga di selectedDate jika ingin memberi highlight di UI
-    setSelectedDate(newDate);
   };
   const productGrowthMetrics = useMemo(() => {
     if (!chartData || chartData.length < 2) return {};
